@@ -1,0 +1,63 @@
+name: ScopeGuard CI & AgentOps Regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-type-test-eval:
+    name: Lint, Typecheck, Unit Tests & Golden Regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install ScopeGuard with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with Ruff
+        run: ruff check scopeguard tests eval
+
+      - name: Type-check with Mypy
+        run: mypy scopeguard
+
+      - name: Run deterministic unit & security test suite
+        run: pytest tests/
+
+      - name: Run offline golden dataset regression harness
+        run: python -m eval.run_eval --mode offline
+
+  terraform-validate:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Check Terraform formatting
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      - name: Validate Terraform configuration
+        working-directory: terraform
+        run: |
+          terraform init -backend=false
+          terraform validate

@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (gitignored) and substitute your own sandbox GCP project ID.
+project_id              = "your-sandbox-gcp-project-id"
+region                  = "us-central1"
+environment             = "dev"
+enable_vertex_ai_search = true

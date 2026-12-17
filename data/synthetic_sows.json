@@ -1,0 +1,136 @@
+{
+  "consulting_firm": "Meridian Cloud Advisory (Synthetic)",
+  "rate_card_usd_per_hour": {
+    "solution_architect": {
+      "bill_rate": 240.0,
+      "internal_cost_rate": 135.0
+    },
+    "data_engineer": {
+      "bill_rate": 195.0,
+      "internal_cost_rate": 110.0
+    },
+    "ml_engineer": {
+      "bill_rate": 225.0,
+      "internal_cost_rate": 128.0
+    },
+    "delivery_manager": {
+      "bill_rate": 210.0,
+      "internal_cost_rate": 118.0
+    },
+    "qa_automation_engineer": {
+      "bill_rate": 165.0,
+      "internal_cost_rate": 92.0
+    }
+  },
+  "sows": [
+    {
+      "sow_id": "SOW-2026-NW01",
+      "client_name": "Northwind Retail Corp (Synthetic)",
+      "project_name": "E-Commerce Data Warehouse Modernization",
+      "contract_type": "FIXED_FEE",
+      "total_budget_usd": 180000.0,
+      "baseline_margin_pct": 42.0,
+      "start_date": "2026-01-12",
+      "end_date": "2026-04-03",
+      "duration_weeks": 12,
+      "clauses": [
+        {
+          "clause_id": "CL-1.1",
+          "section": "In-Scope Deliverables",
+          "title": "Core Batch Ingestion Pipelines",
+          "text": "Design and deploy up to three (3) nightly batch ingestion pipelines from Northwind's synthetic ERP, POS, and Inventory PostgreSQL databases into the cloud analytics warehouse."
+        },
+        {
+          "clause_id": "CL-1.2",
+          "section": "In-Scope Deliverables",
+          "title": "Executive BI Dashboards",
+          "text": "Deliver four (4) curated executive dashboards covering Daily Revenue, Store Inventory Turns, Return Rates, and Fulfillment SLA."
+        },
+        {
+          "clause_id": "CL-2.1",
+          "section": "Explicit Exclusions",
+          "title": "Real-Time Streaming & Event Bus",
+          "text": "Real-time Kafka/PubSub sub-second streaming pipelines, CDC replication, and real-time fraud scoring are explicitly excluded from this SOW and require a formal paid Change Order."
+        },
+        {
+          "clause_id": "CL-2.2",
+          "section": "Explicit Exclusions",
+          "title": "Legacy Mobile App Instrumentation",
+          "text": "Modifications to client iOS/Android application telemetry SDKs are out of scope and remain the sole responsibility of Northwind Engineering."
+        },
+        {
+          "clause_id": "CL-3.1",
+          "section": "Change Control & Swaps",
+          "title": "Zero-Dollar Deliverable Swap Window",
+          "text": "Client may request a one-for-one swap of an unstarted dashboard or batch pipeline of equivalent effort (<= 24 engineering hours) via a $0 Change Order approved by the Delivery Lead, provided no milestone end date shifts."
+        },
+        {
+          "clause_id": "CL-3.2",
+          "section": "Client Dependencies & Relief",
+          "title": "Source System Access Readiness",
+          "text": "Northwind shall provide read-only staging credentials and anonymized schema exports at least five (5) business days prior to Sprint 2. Client delays entitle Meridian to a day-for-day schedule re-baseline via a $0 Relief-Event Change Order without fee penalty."
+        },
+        {
+          "clause_id": "CL-4.1",
+          "section": "Commercial Governance",
+          "title": "Change Order Approval Tiers",
+          "text": "All Change Orders require written human confirmation prior to execution: $0 Change Orders require Delivery Lead approval; Paid Change Orders up to $25,000 require Engagement Manager approval; Paid Change Orders exceeding $25,000 or schedule slips exceeding 14 calendar days require Executive Sponsor approval."
+        }
+      ],
+      "prior_change_orders": [
+        {
+          "change_order_id": "CO-NW01-001",
+          "classification": "ZERO_DOLLAR_CR",
+          "summary": "Swapped Return Rates dashboard for Regional Promotion Effectiveness dashboard (16 hrs equivalent).",
+          "cost_delta_usd": 0.0,
+          "schedule_slip_days": 0,
+          "status": "APPROVED"
+        }
+      ]
+    },
+    {
+      "sow_id": "SOW-2026-HP02",
+      "client_name": "Helios Pharma Systems (Synthetic)",
+      "project_name": "Synthetic Clinical Trial Analytics Portal",
+      "contract_type": "TM_CAPPED",
+      "total_budget_usd": 240000.0,
+      "baseline_margin_pct": 44.0,
+      "start_date": "2026-02-02",
+      "end_date": "2026-05-22",
+      "duration_weeks": 16,
+      "clauses": [
+        {
+          "clause_id": "CL-1.1",
+          "section": "In-Scope Deliverables",
+          "title": "De-Identified Cohort Explorer",
+          "text": "Build an interactive web portal over synthetic, fully de-identified trial cohort metrics with role-based access control for two internal analyst personas."
+        },
+        {
+          "clause_id": "CL-1.2",
+          "section": "In-Scope Deliverables",
+          "title": "Automated Data Quality Checks",
+          "text": "Implement automated schema and completeness checks across five (5) standardized synthetic CSV trial feeds."
+        },
+        {
+          "clause_id": "CL-2.1",
+          "section": "Explicit Exclusions",
+          "title": "Regulatory Submission & Live Patient Data",
+          "text": "Processing identifiable patient records (PHI/PII), FDA 21 CFR Part 11 validation dossiers, and external hospital EHR integrations are strictly excluded."
+        },
+        {
+          "clause_id": "CL-3.1",
+          "section": "Change Control & Swaps",
+          "title": "Additional Analytics Modules",
+          "text": "Adding predictive ML dropout scoring or additional external data connectors beyond the 5 synthetic feeds requires a Paid Change Order priced at the contracted rate card."
+        },
+        {
+          "clause_id": "CL-4.1",
+          "section": "Commercial Governance",
+          "title": "Change Order Approval Tiers",
+          "text": "All Change Orders require explicit human confirmation: $0 Change Orders require Delivery Lead sign-off; Paid Change Orders up to $25,000 require Engagement Manager sign-off; Paid Change Orders exceeding $25,000 or schedule slips over 14 calendar days require Executive Sponsor sign-off."
+        }
+      ],
+      "prior_change_orders": []
+    }
+  ]
+}
